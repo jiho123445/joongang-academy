@@ -4,7 +4,7 @@ import { COURSES_DATA, ACADEMY_INFO } from '../data/coursesData';
 import { FileText, Send, Phone, CheckCircle2, AlertCircle, Clock, ShieldCheck, Sparkles, FileSpreadsheet, RotateCcw } from 'lucide-react';
 import { submitApplicationToFirestore, formatReceiptNumber, subscribeCoursesFromFirestore } from '../lib/firestoreService';
 import { PrivacyPolicyModal } from './PrivacyPolicyModal';
-import { forwardInquiryToConsultApp } from '../lib/prospectForward';
+import { forwardInquiryToConsultApp, warmUpInboxAppCheck } from '../lib/prospectForward';
 
 interface InquirySectionProps {
   preselectedCourse?: string;
@@ -265,7 +265,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
               * 표시는 필수 입력 항목입니다. 작성하신 정보는 상담 목적으로만 사용됩니다.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} onFocusCapture={warmUpInboxAppCheck} className="space-y-4">
 
               {/* Honeypot field: hidden from real users via CSS, but bots that auto-fill every
                   field will populate it. Kept out of the tab order and screen readers. */}

@@ -13,6 +13,52 @@
  * - 주소를 바꾸려면 Vercel 환경변수 VITE_INQUIRY_INBOX_URL / VITE_PROSPECT_INQUIRY_URL 을 넣습니다.
  */
 import type { ConsultationForm } from '../types';
+import { initializeApp, getApps } from 'firebase/app';
+import { initializeAppCheck, getToken, ReCaptchaEnterpriseProvider, type AppCheck } from 'firebase/app-check';
+
+/**
+ * 학원관리시스템 App Check 표 (2026-12-06)
+ * 학원관리시스템 Firestore에 「App Check 강제」를 켜면 표가 없는 요청은 막힙니다. 그래서 받은 편지함에 보낼 때
+ * 학원관리시스템 프로젝트의 App Check 표(reCAPTCHA Enterprise, 학원앱과 같은 공개 키 — jahrd.co.kr 도메인 등록됨)를
+ * 받아 X-Firebase-AppCheck 머리글로 함께 보냅니다. 표를 못 받으면(4초 안에) 표 없이 보내고, 강제 전에는 그대로 접수됩니다.
+ */
+const ACADEMY_ADMIN_APPCHECK_KEY = '6Lcy3xMuAAAAALi975cBeYqCY0rWWL4JUQcBfgi_';
+let adminAppCheck: AppCheck | null = null;
+function academyAdminAppCheck(): AppCheck | null {
+  if (adminAppCheck) return adminAppCheck;
+  if (!ACADEMY_ADMIN_API_KEY || typeof window === 'undefined') return null;
+  try {
+    const name = 'academy-admin-inbox';
+    const app = getApps().find((a) => a.name === name) || initializeApp({
+      apiKey: ACADEMY_ADMIN_API_KEY,
+      authDomain: 'academy-admin-3676f.firebaseapp.com',
+      projectId: 'academy-admin-3676f',
+      appId: '1:946084282750:web:264b1ed8a7e7c8fede332f',
+    }, name);
+    adminAppCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(ACADEMY_ADMIN_APPCHECK_KEY), isTokenAutoRefreshEnabled: false });
+  } catch (err) {
+    console.warn('[상담 전달] App Check 준비 실패 (표 없이 보냅니다):', err);
+    adminAppCheck = null;
+  }
+  return adminAppCheck;
+}
+/** 학원관리시스템 App Check 표. 못 받으면 빈 문자열 (예외를 던지지 않음). */
+export async function academyAdminAppCheckToken(ms = 4000): Promise<string> {
+  const ac = academyAdminAppCheck();
+  if (!ac) return '';
+  try {
+    const res = await Promise.race([
+      getToken(ac, false),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), ms)),
+    ]);
+    return (res && (res as { token?: string }).token) || '';
+  } catch (err) {
+    console.warn('[상담 전달] App Check 표를 받지 못했습니다 (표 없이 보냅니다):', err);
+    return '';
+  }
+}
+/** 상담 화면이 열릴 때 미리 준비해 두면 제출할 때 기다리지 않습니다. */
+export function warmUpInboxAppCheck(): void { void academyAdminAppCheckToken(); }
 
 /**
  * 학원관리시스템(academy-admin-3676f) 웹 API 키 — 코드에 직접 적지 않고 Vercel 환경변수
@@ -89,13 +135,13 @@ export function buildInboxDocument(form: ConsultationForm, receiptNumber?: strin
   return { fields };
 }
 
-async function postJson(url: string, body: unknown, ms = 6000): Promise<boolean> {
+async function postJson(url: string, body: unknown, ms = 6000, extraHeaders: Record<string, string> = {}): Promise<boolean> {
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
   try {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...extraHeaders },
       body: JSON.stringify(body),
       // 방문자가 바로 다른 페이지로 이동해도 전송이 끝까지 가도록 합니다.
       keepalive: true,
@@ -114,6 +160,9 @@ async function postJson(url: string, body: unknown, ms = 6000): Promise<boolean>
 
 /** 성공하면 true. 학원관리시스템 → (실패 시) 국비 시스템 순서로 보냅니다. 예외를 던지지 않습니다. */
 export async function forwardInquiryToConsultApp(form: ConsultationForm, receiptNumber?: string): Promise<boolean> {
-  if (INQUIRY_INBOX_URL && await postJson(INQUIRY_INBOX_URL, buildInboxDocument(form, receiptNumber))) return true;
+  if (INQUIRY_INBOX_URL) {
+    const token = await academyAdminAppCheckToken();
+    if (await postJson(INQUIRY_INBOX_URL, buildInboxDocument(form, receiptNumber), 6000, token ? { 'X-Firebase-AppCheck': token } : {})) return true;
+  }
   return postJson(PROSPECT_INQUIRY_URL, buildProspectInquiryPayload(form, receiptNumber));
 }
