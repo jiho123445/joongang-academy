@@ -621,6 +621,7 @@ export function subscribePopularCoursesFromFirestore(
         badgeColor: data.badgeColor || "blue",
         timeSlot: data.timeSlot || "시간 문의",
         startDate: data.startDate || "수시 개강",
+        selfPayEstimate: data.selfPayEstimate || "",
         isPopular: typeof data.isPopular === "boolean" ? data.isPopular : true,
         order: typeof data.order === "number" ? data.order : idx,
       };
@@ -670,6 +671,7 @@ export async function addPopularCourseToFirestore(data: {
   badgeColor?: string;
   timeSlot?: string;
   startDate?: string;
+  selfPayEstimate?: string;
   isPopular?: boolean;
   order?: number;
 }): Promise<void> {
@@ -684,6 +686,7 @@ export async function addPopularCourseToFirestore(data: {
       badgeColor: data.badgeColor || "blue",
       timeSlot: data.timeSlot || "시간 문의",
       startDate: data.startDate || "수시 개강",
+      selfPayEstimate: data.selfPayEstimate ? data.selfPayEstimate.trim() : "",
       isPopular: typeof data.isPopular === "boolean" ? data.isPopular : true,
       order: typeof data.order === "number" ? data.order : Date.now(),
       updatedAt: serverTimestamp(),
@@ -702,6 +705,7 @@ export async function updatePopularCourseInFirestore(
     badgeColor?: string;
     timeSlot?: string;
     startDate?: string;
+    selfPayEstimate?: string;
     isPopular?: boolean;
     order?: number;
   }
@@ -723,6 +727,7 @@ export async function updatePopularCourseInFirestore(
     if (data.badgeColor !== undefined) updatePayload.badgeColor = data.badgeColor;
     if (data.timeSlot !== undefined) updatePayload.timeSlot = data.timeSlot;
     if (data.startDate !== undefined) updatePayload.startDate = data.startDate;
+    if (data.selfPayEstimate !== undefined) updatePayload.selfPayEstimate = data.selfPayEstimate;
     if (data.isPopular !== undefined) updatePayload.isPopular = data.isPopular;
     if (data.order !== undefined) updatePayload.order = data.order;
 

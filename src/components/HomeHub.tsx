@@ -211,7 +211,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
                   <div className="pt-4 border-t border-slate-100 space-y-2">
                     <div className="flex justify-between items-center text-xs text-slate-500 font-medium">
                       <span>{timeOrDuration}</span>
-                      <span className="text-blue-600 font-bold">{item.selfPayEstimate || '국비지원 가능'}</span>
+                      <span className="text-blue-600 font-bold">{item.selfPayEstimate || '문의 바랍니다'}</span>
                     </div>
                     <button
                       onClick={() => onSelectCourseForInquiry(title)}

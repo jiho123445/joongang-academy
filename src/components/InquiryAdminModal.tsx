@@ -104,6 +104,11 @@ export interface PopularCourseAdminItem {
   createdAt?: string;
   title: string;
   description: string;
+  /** 자부담금/국비지원 여부 안내 문구. 비워두면 "국비지원 가능"이라고 자동으로
+   *  표시되지 않고(실제로는 자부담 전용인 과정도 있어 위험), 홈페이지에는
+   *  중립적인 "문의 바랍니다" 문구가 대신 표시됩니다. 국비 대상 과정이면
+   *  이 칸에 직접 "국비지원 가능" 등을 입력해야 홈페이지에 그렇게 표시됩니다. */
+  selfPayEstimate?: string;
 }
 
 interface InquiryAdminModalProps {
@@ -235,6 +240,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
   const [popFormTimeSlot, setPopFormTimeSlot] = useState<string>('09:30 - 12:30');
   const [popFormStartDate, setPopFormStartDate] = useState<string>('2026-09-01 개강');
   const [popFormDescription, setPopFormDescription] = useState<string>('');
+  const [popFormSelfPayEstimate, setPopFormSelfPayEstimate] = useState<string>('');
   const [popSuccessMsg, setPopSuccessMsg] = useState<string>('');
 
   // 교육과정 페이지(전체 강좌 카드) 관리 State
@@ -687,6 +693,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
     setPopFormTimeSlot('09:30 - 12:30');
     setPopFormStartDate('2026-09-01 개강');
     setPopFormDescription('');
+    setPopFormSelfPayEstimate('');
     setIsPopFormOpen(true);
   };
 
@@ -698,6 +705,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
     setPopFormTimeSlot(item.timeSlot);
     setPopFormStartDate(item.startDate || '수시 개강');
     setPopFormDescription(item.description || '');
+    setPopFormSelfPayEstimate(item.selfPayEstimate || '');
     setIsPopFormOpen(true);
   };
 
@@ -717,6 +725,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
           timeSlot: popFormTimeSlot,
           startDate: popFormStartDate,
           description: popFormDescription,
+          selfPayEstimate: popFormSelfPayEstimate,
         });
       } else {
         await addPopularCourseToFirestore({
@@ -726,6 +735,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
           timeSlot: popFormTimeSlot,
           startDate: popFormStartDate,
           description: popFormDescription,
+          selfPayEstimate: popFormSelfPayEstimate,
         });
       }
 
@@ -2911,6 +2921,20 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600"
                     />
                   </div>
+
+                  <div className="md:col-span-12">
+                    <label className="block text-xs font-extrabold text-slate-700 mb-1">
+                      홈페이지 카드 하단 자부담/국비 안내 문구
+                      <span className="font-normal text-slate-400"> — 비워두면 "국비지원 가능"이라고 자동 표시되지 않고, 대신 "문의 바랍니다"로 표시됩니다</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={popFormSelfPayEstimate}
+                      onChange={(e) => setPopFormSelfPayEstimate(e.target.value)}
+                      placeholder="국비지원 대상이면 예: 국비지원 가능 / 자부담 전용이면 예: 자부담 55만원"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    />
+                  </div>
                 </div>
 
                 <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -2996,6 +3020,16 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
                           {item.description && (
                             <p className="text-xs text-slate-600 leading-relaxed font-medium">
                               {item.description}
+                            </p>
+                          )}
+
+                          {item.selfPayEstimate ? (
+                            <p className="text-[11px] text-blue-700 font-bold">
+                              홈페이지 표시 문구: "{item.selfPayEstimate}"
+                            </p>
+                          ) : (
+                            <p className="text-[11px] text-amber-700 font-bold">
+                              ⚠ 자부담/국비 안내 문구 미입력 — 홈페이지에는 "문의 바랍니다"로 표시됩니다
                             </p>
                           )}
                         </div>
