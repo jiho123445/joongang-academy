@@ -94,6 +94,13 @@ export default function App() {
   const [isWinterPopupOpen, setIsWinterPopupOpen] = useState<boolean>(
     () => isWinterPopupActive() && !isWinterPopupHiddenToday()
   );
+  // 특강 팝업 다시 열기 (모집 기간 안에서만). 홈으로 돌아올 때는 "오늘 하루 보지 않기"를 지키고,
+  // 방문자가 주황색 안내 단추를 직접 누른 경우(force)에는 다시 보여 줍니다.
+  const reopenWinterPopup = (force = false) => {
+    if (isWinterPopupActive() && (force || !isWinterPopupHiddenToday())) {
+      setIsWinterPopupOpen(true);
+    }
+  };
   // 넓은 화면(PC)에서만 두 팝업을 나란히 표시
   const [isWideScreen, setIsWideScreen] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia
@@ -363,8 +370,9 @@ export default function App() {
     // 단, "오늘 하루 동안 보지 않기"를 누른 방문자에게는 홈으로 이동할 때도
     // 다시 띄우지 않습니다(안 그러면 하루 안 보기를 눌러도 사이트를 둘러보다
     // 로고를 누르는 순간 팝업이 또 나타나 버립니다).
-    if ((pageId === 'home' || pageId === 'hero') && !isNoticePopupHiddenToday()) {
-      setIsNoticePopupOpen(true);
+    if (pageId === 'home' || pageId === 'hero') {
+      if (!isNoticePopupHiddenToday()) setIsNoticePopupOpen(true);
+      reopenWinterPopup();
     }
   };
 
@@ -726,7 +734,10 @@ export default function App() {
       {!isNoticePopupOpen && noticeConfig && noticeConfig.enabled && (
         <button
           type="button"
-          onClick={() => setIsNoticePopupOpen(true)}
+          onClick={() => {
+            setIsNoticePopupOpen(true);
+            reopenWinterPopup(true);
+          }}
           className="fixed bottom-20 lg:bottom-6 right-4 z-40 px-3.5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs rounded-full shadow-2xl border-2 border-white flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95 cursor-pointer group"
           title="개강 공지 팝업 다시보기"
         >
