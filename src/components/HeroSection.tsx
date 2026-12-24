@@ -26,38 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectCategory,
 }) => {
   const [searchKeyword, setSearchKeyword] = useState('');
-  const [popularCourses, setPopularCourses] = useState<PopularCourseItem[]>([
-    {
-      id: 'pop-1',
-      badge: '모집중 · 국비지원',
-      badgeColor: 'blue',
-      timeSlot: '09:30 - 12:30',
-      startDate: '2026-09-01 개강',
-      createdAt: '2026-08-01',
-      title: '컴퓨터활용능력 1급/2급 (실기)',
-      description: '자부담금 0원~최대 100% 정부지원',
-    },
-    {
-      id: 'pop-2',
-      badge: '모집중 · 인기',
-      badgeColor: 'emerald',
-      timeSlot: '14:00 - 17:00',
-      startDate: '2026-09-01 개강',
-      createdAt: '2026-08-01',
-      title: '전산세무회계 & KcLep 실무',
-      description: '회계원리부터 세무 신고 실무 원스톱',
-    },
-    {
-      id: 'pop-3',
-      badge: '추천 · 오전반',
-      badgeColor: 'amber',
-      timeSlot: '10:00 - 12:00',
-      startDate: '수시 개강',
-      createdAt: '2026-08-01',
-      title: '어르신 스마트폰 & 타자·컴퓨터 기초',
-      description: '친절한 1:1 눈높이 특별지도',
-    },
-  ]);
+  const [popularCourses, setPopularCourses] = useState<PopularCourseItem[] | null>(null); // null = 아직 불러오는 중
 
   useEffect(() => {
     const unsub = subscribePopularCoursesFromFirestore((data) => {
@@ -215,7 +184,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </p>
 
               <div className="space-y-3 mb-6">
-                {popularCourses.map((item, index) => {
+                {popularCourses === null &&
+                  [0, 1, 2, 3].map((i) => (
+                    <div
+                      key={`loading-${i}`}
+                      aria-hidden="true"
+                      className="p-4 bg-white/80 rounded-2xl border border-slate-100 shadow-sm animate-pulse"
+                    >
+                      <div className="h-3 w-24 bg-slate-200 rounded mb-3" />
+                      <div className="h-4 w-40 bg-slate-200 rounded mb-2" />
+                      <div className="h-3 w-32 bg-slate-100 rounded" />
+                    </div>
+                  ))}
+                {(popularCourses || []).map((item, index) => {
                   const badgeColor = item.badgeColor || 'blue';
                   const colorClasses = badgeColor === 'emerald'
                     ? { border: 'border-emerald-100', text: 'text-emerald-600' }

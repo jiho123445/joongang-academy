@@ -2,7 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { ConsultationForm, Course } from '../types';
 import { COURSES_DATA, ACADEMY_INFO } from '../data/coursesData';
 import { FileText, Send, Phone, CheckCircle2, AlertCircle, Clock, ShieldCheck, Sparkles, FileSpreadsheet, RotateCcw } from 'lucide-react';
-import { submitApplicationToFirestore, formatReceiptNumber, subscribeCoursesFromFirestore } from '../lib/firestoreService';
+import {
+  submitApplicationToFirestore,
+  formatReceiptNumber,
+  subscribeCoursesFromFirestore,
+  subscribePopularCoursesFromFirestore,
+  subscribeOpeningPopupFromFirestore,
+  DEFAULT_POPULAR_COURSES,
+  DEFAULT_OPENING_POPUP,
+} from '../lib/firestoreService';
+import { buildRecruitingCourses } from '../lib/recruitingCourses';
+import type { PopupNoticeConfig } from './NoticePopupModal';
 import { PrivacyPolicyModal } from './PrivacyPolicyModal';
 import { forwardInquiryToConsultApp, warmUpInboxAppCheck } from '../lib/prospectForward';
 
@@ -24,10 +34,28 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
     return () => unsubscribe();
   }, []);
 
+  // 지금 모집 중인 과정 — 첫 화면 모집 일정과 개강 안내 팝업의 일정을 그대로 가져옵니다.
+  const [popularCourses, setPopularCourses] = useState<{ title?: string; badge?: string; startDate?: string }[]>([]);
+  const [openingPopup, setOpeningPopup] = useState<PopupNoticeConfig | null>(null);
+  useEffect(() => {
+    // 불러오기에 실패했을 때 오는 예비 자료(DEFAULT_…)는 실제 모집 과정이 아니므로 쓰지 않습니다.
+    const unsubPopular = subscribePopularCoursesFromFirestore((data) =>
+      setPopularCourses(data === DEFAULT_POPULAR_COURSES ? [] : data)
+    );
+    const unsubPopup = subscribeOpeningPopupFromFirestore((cfg) =>
+      setOpeningPopup(cfg === DEFAULT_OPENING_POPUP ? null : cfg)
+    );
+    return () => {
+      unsubPopular();
+      unsubPopup();
+    };
+  }, []);
+  const recruitingCourses = buildRecruitingCourses(popularCourses, openingPopup);
+
   const getInitialForm = (courseOverride?: string): ConsultationForm => ({
     name: '',
     phone: '',
-    courseInterest: courseOverride || preselectedCourse || (COURSES_DATA[0] ? COURSES_DATA[0].title : '상담 후 결정'),
+    courseInterest: courseOverride || preselectedCourse || '',
     preferredTime: '상관없음',
     hasNaeilCard: '유',
     userCategory: '취업준비생',
@@ -35,6 +63,11 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
   });
 
   const [formData, setFormData] = useState<ConsultationForm>(() => getInitialForm());
+  const isUnlistedSelection =
+    formData.courseInterest !== '' &&
+    formData.courseInterest !== '기타/상담후결정' &&
+    !recruitingCourses.some((c) => c.title === formData.courseInterest) &&
+    !courses.some((c) => c.title === formData.courseInterest);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -325,15 +358,34 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
                   관심 수강 강좌 *
                 </label>
                 <select
+                  required
                   value={formData.courseInterest}
                   onChange={(e) => setFormData({ ...formData, courseInterest: e.target.value })}
                   className="w-full p-3.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/80 text-xs sm:text-sm font-medium focus:bg-white focus:ring-2 focus:ring-blue-600 focus:outline-none shadow-sm"
                 >
-                  {courses.map((c) => (
-                    <option key={c.id} value={c.title}>
-                      [{c.category}] {c.title}
-                    </option>
-                  ))}
+                  <option value="" disabled>
+                    강좌를 선택해 주세요
+                  </option>
+                  {/* 다른 화면에서 고르고 온 강좌가 아래 목록에 없으면 그대로 보여 줍니다. */}
+                  {isUnlistedSelection && (
+                    <option value={formData.courseInterest}>{formData.courseInterest}</option>
+                  )}
+                  {recruitingCourses.length > 0 && (
+                    <optgroup label="지금 모집 중인 과정">
+                      {recruitingCourses.map((c) => (
+                        <option key={c.title} value={c.title}>
+                          {c.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  <optgroup label="전체 교육과정">
+                    {courses.map((c) => (
+                      <option key={c.id} value={c.title}>
+                        [{c.category}] {c.title}
+                      </option>
+                    ))}
+                  </optgroup>
                   <option value="기타/상담후결정">기타 / 상담 후 결정</option>
                 </select>
               </div>
