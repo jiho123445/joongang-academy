@@ -371,7 +371,7 @@ export const GENERAL_COURSES: (Course & { order: number })[] = [
   },
   {
     "id": "seed-6",
-    "nationalSupport": true,
+    "nationalSupport": false,
     "schedule": "월/수 야간반 (19:00~21:00) / 토요반 (10:00~13:00) · 토요일은 5명 이상 모집 시 개강",
     "tuition": "240000",
     "category": "코딩·AI",
@@ -418,7 +418,7 @@ export const GENERAL_COURSES: (Course & { order: number })[] = [
     "description": "한국생산성본부(KPC) 주관 국가공인 그래픽 자격증 과정입니다. 사진 보정, 합성, 텍스트 효과, 포스터 및 썸네일 디자인을 익히고 GTQ 1급/2급 자격증을 취득합니다.",
     "title": "GTQ 그래픽 자격증 (포토샵 & 일러스트)",
     "target": "디자인 관심자, 마케팅/사무 직군, 학생, 소상공인",
-    "nationalSupport": true,
+    "nationalSupport": false,
     "category": "자격증",
     "schedule": "화/목 오후반 (14:00~16:00) / 야간반 (19:00~21:00)",
     "tuition": "240000"
