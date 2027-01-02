@@ -1,4 +1,4 @@
-import { ACADEMY_YEARS } from '../lib/siteDates';
+import { ACADEMY_YEARS, RECRUIT_TITLE } from '../lib/siteDates';
 import React, { useState, useEffect } from 'react';
 import { Phone, Award, CreditCard, Sparkles, Search, ChevronRight, CheckCircle2, Users, Laptop, Bot } from 'lucide-react';
 import { ACADEMY_INFO } from '../data/coursesData';
@@ -178,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               <h2 className="text-xl font-extrabold text-slate-800 mb-1">
-                12월 · 겨울방학 모집 일정
+                {RECRUIT_TITLE}
               </h2>
               <p className="text-xs text-slate-500 mb-5">
                 국비지원 혜택 및 인기 자격증 과정을 빠르게 상담받으세요.

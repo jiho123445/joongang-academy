@@ -645,7 +645,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer onNavigate={handleNavigate} />
+      <Footer onNavigate={handleNavigate} onOpenAdminModal={handleOpenAdminModal} />
 
       {/* Course Detail Modal */}
       <CourseDetailModal

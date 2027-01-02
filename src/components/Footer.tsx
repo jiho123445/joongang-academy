@@ -6,9 +6,10 @@ import { PrivacyPolicyModal } from './PrivacyPolicyModal';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
+  onOpenAdminModal?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAdminModal }) => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   return (
     <footer className="bg-slate-900/80 backdrop-blur-2xl text-slate-400 text-xs sm:text-sm pt-12 pb-24 lg:pb-12 border-t border-white/10">
@@ -111,6 +112,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               개인정보 처리방침
             </button>
             {' '}| 고용노동부 지정 훈련기관
+            {onOpenAdminModal && (
+              <>
+                {' '}|{' '}
+                <button
+                  onClick={onOpenAdminModal}
+                  className="hover:text-blue-300 underline underline-offset-2 transition-colors cursor-pointer"
+                >
+                  관리자 모드
+                </button>
+              </>
+            )}
           </p>
         </div>
 

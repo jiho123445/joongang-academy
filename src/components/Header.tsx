@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
                 <span className="font-extrabold text-base sm:text-lg lg:text-xl text-slate-900 tracking-tight leading-none group-hover:text-blue-600 transition-colors whitespace-nowrap">
                   홍천 중앙정보처리학원
                 </span>
-                <span className="bg-blue-100/80 backdrop-blur-sm text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-200 whitespace-nowrap hidden md:inline-block">
+                <span className="bg-blue-100/80 backdrop-blur-sm text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-200 whitespace-nowrap hidden md:inline-block lg:hidden 2xl:inline-block">
                   SINCE 1999
                 </span>
               </div>
@@ -126,7 +126,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
 
           {/* Header Action Buttons */}
           <div className="hidden sm:flex items-center gap-2 shrink-0">
-            {onOpenAdminModal && (
+            {/* 평소에는 맨 아래 바닥글에 있고, 관리자 로그인 중 새 신청이 있을 때만 여기 표시 */}
+            {onOpenAdminModal && pendingInquiryCount > 0 && (
               <button
                 onClick={onOpenAdminModal}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-emerald-400 font-black text-xs border shadow-md transition-all whitespace-nowrap cursor-pointer relative ${
@@ -148,7 +149,6 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
                 ) : (
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 )}
-                <span>관리자 모드</span>
                 {pendingInquiryCount > 0 && (
                   <span className="px-1.5 py-0.5 rounded-full bg-red-600 text-white font-black text-[10px] shadow animate-pulse">
                     신청 {pendingInquiryCount}건
@@ -243,7 +243,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
             </button>
           </div>
 
-          {onOpenAdminModal && (
+          {onOpenAdminModal && pendingInquiryCount > 0 && (
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);

@@ -64,7 +64,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
       title: '전체 교육과정',
       desc: '컴활 2급, 전산세무회계, 시니어, 파이썬 등',
       icon: BookOpen,
-      badge: '12개 과정',
+      badge: `${courses.length}개 과정`,
       color: 'from-blue-600 to-indigo-600',
     },
     {
@@ -72,7 +72,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
       title: '국민내일배움카드',
       desc: '국비지원 신청 자격, 발급 절차 및 지원금 혜택 안내',
       icon: CreditCard,
-      badge: '최대 100% 지원',
+      badge: '자부담 안내',
       color: 'from-emerald-600 to-teal-600',
     },
     {
@@ -239,11 +239,11 @@ export const HomeHub: React.FC<HomeHubProps> = ({
               </span>
               <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
                 국민내일배움카드로 <br className="hidden sm:inline" />
-                <span className="text-emerald-400">최대 100% 수강료 지원</span> 받아보세요!
+                <span className="whitespace-nowrap"><span className="text-emerald-400">수강료 부담</span>을</span> 낮춰 보세요
               </h3>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-xl">
-                구직자, 재직자, 대학생, 자영업자 누구나 5년간 300만원~500만원 지원!
-                자세한 지원 자격 및 수강 신청은 온라인 수강 문의를 이용해 주세요.
+                카드 유형과 과정에 따라 훈련비의 45%~100%를 지원받습니다.
+                내 자부담금이 궁금하시면 전화나 온라인 수강문의로 확인해 주세요.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
