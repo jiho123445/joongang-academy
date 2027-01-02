@@ -61,7 +61,7 @@ export const AcademyIntro: React.FC = () => {
                 1999년부터 지금까지 홍천군민 수만 명의 IT 정보화 교육 및 국가기술자격증 배출을 책임져 왔습니다.
               </p>
               <div className="pt-2 border-t border-white/10 text-xs font-semibold text-emerald-300">
-                고용노동부 우수 국비훈련기관
+                고용노동부 국비지원 지정 훈련기관
               </div>
             </div>
 
