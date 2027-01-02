@@ -5,3 +5,5 @@ export const CURRENT_YEAR = Number(todayKst.slice(0, 4));
 
 // 개업일 1999-04-05 기준 만 햇수 (4월 5일이 지나면 1년 늘어남)
 export const ACADEMY_YEARS = CURRENT_YEAR - 1999 - (todayKst.slice(5) < '04-05' ? 1 : 0);
+
+export const TODAY_KST = todayKst;

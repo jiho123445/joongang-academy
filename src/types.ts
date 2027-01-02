@@ -29,7 +29,7 @@ export interface Notice {
   id: string;
   title: string;
   date: string;
-  category: '모집안내' | '시험일정' | '학원소개' | '국비지원';
+  category: '모집안내' | '시험일정' | '학원소식' | '국비지원';
   content: string;
   important?: boolean;
 }

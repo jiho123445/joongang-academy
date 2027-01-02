@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Notice } from '../types';
+import { ExamSchedule } from './ExamSchedule';
 import { Bell, Calendar, ChevronRight, X, AlertCircle } from 'lucide-react';
 import { subscribeNoticesFromFirestore } from '../lib/firestoreService';
 import { useModalA11y } from '../lib/useModalA11y';
@@ -49,7 +50,10 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ selectedNoticeId, onOp
     return () => unsubscribe();
   }, []);
 
-  const categories = ['전체', '모집안내', '시험일정', '국비지원', '학원소개'];
+  // 글이 있는 분류만 표시합니다. 시험일정은 자동 일정표가 있어 항상 표시합니다.
+  const categories = ['전체', '모집안내', '시험일정', '국비지원', '학원소식'].filter(
+    (c) => c === '전체' || c === '시험일정' || notices.some((n) => n.category === c)
+  );
 
   const filteredNotices = notices.filter(
     (n) => selectedCategory === '전체' || n.category === selectedCategory
@@ -89,6 +93,8 @@ export const NoticeBoard: React.FC<NoticeBoardProps> = ({ selectedNoticeId, onOp
             </button>
           ))}
         </div>
+
+        {(selectedCategory === '전체' || selectedCategory === '시험일정') && <ExamSchedule />}
 
         {/* Notice List in Frosted Glass Container */}
         <div className="bg-white/50 backdrop-blur-xl rounded-3xl border border-white/60 shadow-xl overflow-hidden divide-y divide-white/60">

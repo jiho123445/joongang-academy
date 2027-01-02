@@ -418,7 +418,7 @@ export const DEFAULT_NOTICES: Notice[] = [
     id: "notice-default-3",
     title: "홍천 중앙정보처리학원 모바일 겸용 반응형 홈페이지 리뉴얼 오픈!",
     date: "2026-07-15",
-    category: "학원소개",
+    category: "학원소식",
     content:
       "스마트폰과 태블릿, PC 어디서나 편리하게 수강정보를 확인하고 간편하게 수강 문의를 신청할 수 있도록 홈페이지가 개편되었습니다.\n많은 이용 부탁드립니다.",
     important: false,

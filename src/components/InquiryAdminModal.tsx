@@ -2567,7 +2567,7 @@ export const InquiryAdminModal: React.FC<InquiryAdminModalProps> = ({
                       <option value="모집안내">모집안내</option>
                       <option value="시험일정">시험일정</option>
                       <option value="국비지원">국비지원</option>
-                      <option value="학원소개">학원소개</option>
+                      <option value="학원소식">학원소식</option>
                     </select>
                   </div>
 
