@@ -87,7 +87,7 @@ export const LocationSection: React.FC = () => {
                 <div>
                   <p className="font-bold text-slate-900">주차 안내</p>
                   <p className="text-slate-600">
-                    인근 중앙시장 공영주차장 및 학원 수강생 주차 공간 이용 가능
+                    학원 앞 유료 노상주차장을 이용해 주세요.
                   </p>
                 </div>
               </div>

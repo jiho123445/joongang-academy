@@ -157,7 +157,7 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({
           <div className="p-4 bg-amber-50/90 border border-amber-200/80 rounded-2xl flex items-center justify-between text-xs sm:text-sm">
             <div>
               <p className="font-bold text-amber-900">전화 빠른 상담 문의</p>
-              <p className="text-amber-800">월~금 09:00 - 21:30 | 토 09:00 - 15:00</p>
+              <p className="text-amber-800">{ACADEMY_INFO.businessHours}</p>
             </div>
             <a
               href={`tel:${ACADEMY_INFO.phoneClean}`}

@@ -1,3 +1,4 @@
+import { ACADEMY_YEARS, CURRENT_YEAR } from '../lib/siteDates';
 import React, { useState, useEffect } from 'react';
 import {
   BookOpen,
@@ -76,7 +77,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
     {
       id: 'intro',
       title: '학원소개 & 원장인사',
-      desc: '1999년 설립 27년 전통, 1:1 맞춤 지도 실습 환경',
+      desc: `1999년 설립 ${ACADEMY_YEARS}년 전통, 1:1 맞춤 지도 실습 환경`,
       icon: Award,
       badge: 'SINCE 1999',
       color: 'from-purple-600 to-indigo-700',
@@ -84,7 +85,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
     {
       id: 'notices',
       title: '공지사항 & 시험일정',
-      desc: '2026년 자격증 개강일, 검정 시험 일정 및 합격 소식',
+      desc: `${CURRENT_YEAR}년 자격증 개강일, 검정 시험 일정 및 합격 소식`,
       icon: Bell,
       badge: '최신 업데이트',
       color: 'from-rose-500 to-pink-600',
@@ -263,7 +264,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
               <p className="text-xs font-bold text-emerald-300 uppercase">학원 바로 문의</p>
               <p className="text-2xl font-black text-white">{ACADEMY_INFO.phone}</p>
               <p className="text-xs text-slate-300">
-                평일 09:00~21:30 | 토요일 09:00~15:00 <br />
+                {ACADEMY_INFO.businessHours} <br />
                 강원도 홍천군 홍천읍 신장대로 48, 2층
               </p>
               <a

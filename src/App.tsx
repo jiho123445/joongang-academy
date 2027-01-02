@@ -1,3 +1,4 @@
+import { CURRENT_YEAR } from './lib/siteDates';
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Course } from './types';
 import { Header } from './components/Header';
@@ -565,7 +566,7 @@ export default function App() {
           <div className="animate-fadeIn">
             <PageHeader
               title="공지사항 & 자격증 시험일정"
-              subtitle="2026년 모집 일정, 검정 시험 일정 안내 및 자주 묻는 질문(FAQ)"
+              subtitle={`${CURRENT_YEAR}년 모집 일정, 검정 시험 일정 안내 및 자주 묻는 질문(FAQ)`}
               categoryName="공지 및 FAQ"
               onNavigateHome={() => handleNavigate('home')}
             />

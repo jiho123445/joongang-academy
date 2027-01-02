@@ -233,7 +233,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
               <div className="text-xs text-slate-600 space-y-1.5 pt-3 border-t border-slate-200/60">
                 <p className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-blue-600" />
-                  <span>상담 가능 시간: 평일 09:00 ~ 21:30 | 토 09:00 ~ 15:00</span>
+                  <span>상담 가능 시간: {ACADEMY_INFO.businessHours}</span>
                 </p>
                 <p className="flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -407,7 +407,7 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCours
                     <option value="오전반">오전반 (10시~)</option>
                     <option value="오후반">오후반 (14시~)</option>
                     <option value="야간반">야간반 (19시~)</option>
-                    <option value="주말반">주말반 (토요일)</option>
+                    <option value="주말반">주말반 (5명 이상 모집 시 개강)</option>
                   </select>
                 </div>
 

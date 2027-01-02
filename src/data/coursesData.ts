@@ -1,3 +1,4 @@
+import { ACADEMY_YEARS } from '../lib/siteDates';
 import { Course, Notice, FAQItem } from '../types';
 
 export const COURSES_DATA: Course[] = [
@@ -228,7 +229,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     category: '국비지원',
     question: '국비지원을 받으면 수강료가 완전히 무료인가요?',
-    answer: '유형(취업지원제도 1유형, 2유형, 일반구직자, 재직자 등)에 따라 지원율이 70% ~ 100%로 다릅니다. 전액 무료(자부담 0원) 대상자도 매우 많으며, 약간의 자부담금이 발생하는 경우도 훈련 수료 및 취업 시 환급받을 수 있는 제도가 있습니다.'
+    answer: '유형(취업지원제도 1유형, 2유형, 일반구직자, 재직자 등)에 따라 지원율이 45% ~ 100%로 다릅니다. 전액 무료(자부담 0원) 대상자도 매우 많으며, 약간의 자부담금이 발생하는 경우도 훈련 수료 및 취업 시 환급받을 수 있는 제도가 있습니다.'
   },
   {
     category: '수강관련',
@@ -243,7 +244,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     category: '위치/주차',
     question: '학원 위치와 주차장은 어디에 있나요?',
-    answer: '강원도 홍천군 홍천읍 신장대로 48 2층 (홍천여자고등학교 인근 중앙약국 맞은편)에 위치해 있습니다. 건물 인근 공영주차장 및 수강생 주차공간을 이용하실 수 있습니다.'
+    answer: '강원도 홍천군 홍천읍 신장대로 48 2층 (홍천여자고등학교 인근 중앙약국 맞은편)에 위치해 있습니다. 주차는 학원 앞 유료 노상주차장을 이용해 주세요.'
   }
 ];
 
@@ -251,19 +252,19 @@ export const ACADEMY_INFO = {
   name: '홍천 중앙정보처리학원',
   englishName: 'Jungang Information Processing Computer Institute',
   foundedYear: 1999,
-  slogan: '27년 전통의 홍천 대표 IT·컴퓨터 전문 교육기관',
+  slogan: `${ACADEMY_YEARS}년 전통의 홍천 대표 IT·컴퓨터 전문 교육기관`,
   director: '홍천 중앙정보처리학원 원장',
   address: '강원도 홍천군 홍천읍 신장대로 48, 2층',
   phone: '033-433-1926~7',
   phoneClean: '0334331926',
   fax: '033-433-1928',
   email: 'jiho@jahrd.co.kr',
-  businessHours: '평일 09:00 - 21:30 | 토요일 09:00 - 15:00 | 일요일/공휴일 휴무',
+  businessHours: '평일 09:00~21:30 | 토·일·공휴일 휴무',
   domain: 'https://jahrd.co.kr/',
   enrollmentUrl: 'https://class-apply.vercel.app/',
   busInfo: '홍천시외버스터미널 도보 5분 / 중앙약국 맞은편 하차',
   features: [
-    { title: '1999년 설립 전통', desc: '27년 이상 축적된 깊은 교육 노하우와 지역 사회 신뢰' },
+    { title: '1999년 설립 전통', desc: `${ACADEMY_YEARS}년 이상 축적된 깊은 교육 노하우와 지역 사회 신뢰` },
     { title: '국민내일배움카드 지정', desc: '고용노동부 인정 국비지원 지정 훈련기관 (최대 100% 지원)' },
     { title: '1인 1대 최신 PC 환경', desc: '시험장과 동일한 최고 사양 컴퓨터 및 인체공학 좌석' },
     { title: '1:1 밀착 소수정예', desc: '개인별 학습 속도에 맞춘 꼼꼼한 실무 중심 맞춤형 지도' },

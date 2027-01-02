@@ -38,11 +38,11 @@ export const NationalSupportGuide: React.FC<NationalSupportGuideProps> = ({ onNa
     if (jobStatus === 'seek' && incomeLevel === 'low') {
       setQuizResult('국민취업지원제도 1유형 대상 가능성 높음! 수강료 100% 전액 지원 + 월 최대 50만원 구직촉진수당');
     } else if (jobStatus === 'seek') {
-      setQuizResult('구직자 국민내일배움카드 발급 가능! 수강료 70% ~ 100% 국비 지원');
+      setQuizResult('구직자 국민내일배움카드 발급 가능! 훈련비 45% ~ 100% 지원 (카드 유형별 상이)');
     } else if (jobStatus === 'employed') {
-      setQuizResult('재직자 국민내일배움카드 발급 가능! 수강료 60% ~ 100% 지원 (야간반/주말반 수강 가능)');
+      setQuizResult('재직자 국민내일배움카드 발급 가능! 훈련비 45% ~ 100% 지원 (카드 유형별 상이)');
     } else if (jobStatus === 'student') {
-      setQuizResult('대학 3~4학년 및 졸업예정자/고3 소지 가능! 수강료 70%~100% 지원');
+      setQuizResult('대학 3~4학년 및 졸업예정자/고3 소지 가능! 훈련비 45% ~ 100% 지원 (카드 유형별 상이)');
     } else if (jobStatus === 'senior') {
       setQuizResult('만 75세 미만 시니어 수강 가능! 시니어 우대 및 국비지원 카드 발급 여부 학원 전담 안내');
     } else {

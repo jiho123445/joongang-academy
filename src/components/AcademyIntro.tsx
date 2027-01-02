@@ -1,3 +1,4 @@
+import { ACADEMY_YEARS } from '../lib/siteDates';
 import React from 'react';
 import { ACADEMY_INFO } from '../data/coursesData';
 import { GraduationCap, Award, CheckCircle2, ShieldCheck, Laptop, Users, Building2, Clock, Sparkles } from 'lucide-react';
@@ -16,7 +17,7 @@ export const AcademyIntro: React.FC = () => {
             홍천 중앙정보처리학원을 소개합니다
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            25년 역사를 이어온 강원도 홍천 지역 대표 컴퓨터 및 정보처리 교육의 명문입니다.
+            {ACADEMY_YEARS}년 역사를 이어온 강원도 홍천 지역 대표 컴퓨터 및 정보처리 교육의 명문입니다.
           </p>
         </div>
 
@@ -54,9 +55,9 @@ export const AcademyIntro: React.FC = () => {
 
             <div className="lg:col-span-4 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 space-y-4 text-center shadow-lg">
               <div className="w-16 h-16 rounded-2xl bg-blue-600 text-white mx-auto flex items-center justify-center font-black text-2xl shadow-lg shadow-blue-500/30">
-                25+
+                {ACADEMY_YEARS}+
               </div>
-              <h4 className="text-lg font-bold text-white">27년 전통의 깊은 신뢰</h4>
+              <h4 className="text-lg font-bold text-white">{ACADEMY_YEARS}년 전통의 깊은 신뢰</h4>
               <p className="text-xs text-slate-200 leading-relaxed">
                 1999년부터 지금까지 홍천군민 수만 명의 IT 정보화 교육 및 국가기술자격증 배출을 책임져 왔습니다.
               </p>

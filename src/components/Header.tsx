@@ -1,3 +1,4 @@
+import { CURRENT_YEAR } from '../lib/siteDates';
 import React, { useState, useEffect } from 'react';
 import { Phone, MapPin, Menu, X, ChevronRight, Award, Bot, FileText, Calendar, FileSpreadsheet, ShieldCheck } from 'lucide-react';
 import { ACADEMY_INFO } from '../data/coursesData';
@@ -51,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onNavigate, onOpe
           <div className="flex items-center gap-4 text-slate-300">
             <span className="inline-flex items-center gap-1 font-medium text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              2026년 국민내일배움카드 신규 모집중
+              {CURRENT_YEAR}년 국민내일배움카드 신규 모집중
             </span>
             <span className="hidden sm:inline-flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-slate-400" />
