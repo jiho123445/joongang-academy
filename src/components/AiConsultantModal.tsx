@@ -35,7 +35,7 @@ export const AiConsultantModal: React.FC<AiConsultantModalProps> = ({
   const quickPrompts = [
     '취업용 자격증 추천해주세요',
     '국민내일배움카드 발급방법 알려주세요',
-    '컴활 1급과 2급 차이가 궁금해요',
+    '컴활 2급은 얼마나 걸리나요?',
     '50대 시니어 스마트폰/컴퓨터 반 문의',
   ];
 

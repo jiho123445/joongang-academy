@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ConsultationForm, Course } from '../types';
-import { COURSES_DATA, ACADEMY_INFO } from '../data/coursesData';
+import { ACADEMY_INFO } from '../data/coursesData';
+import { CURRENT_COURSES } from '../data/approvedCourses2027';
 import { FileText, Send, Phone, CheckCircle2, AlertCircle, Clock, ShieldCheck, Sparkles, FileSpreadsheet, RotateCcw } from 'lucide-react';
 import {
   submitApplicationToFirestore,
@@ -23,7 +24,7 @@ interface InquirySectionProps {
 }
 
 export const InquirySection: React.FC<InquirySectionProps> = ({ preselectedCourse, onOpenAdminModal, pendingInquiryCount = 0 }) => {
-  const [courses, setCourses] = useState<Course[]>(COURSES_DATA);
+  const [courses, setCourses] = useState<Course[]>(CURRENT_COURSES);
 
   useEffect(() => {
     const unsubscribe = subscribeCoursesFromFirestore((data) => {

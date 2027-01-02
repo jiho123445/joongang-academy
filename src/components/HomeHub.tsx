@@ -16,7 +16,8 @@ import {
   ShieldCheck,
   Flame,
 } from 'lucide-react';
-import { COURSES_DATA, ACADEMY_INFO } from '../data/coursesData';
+import { ACADEMY_INFO } from '../data/coursesData';
+import { CURRENT_COURSES } from '../data/approvedCourses2027';
 import { Notice, Course } from '../types';
 import {
   subscribeNoticesFromFirestore,
@@ -38,7 +39,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
 }) => {
   const [boardNotices, setBoardNotices] = useState<Notice[]>([]);
   const [popularCourses, setPopularCourses] = useState<PopularCourseAdminItem[]>([]);
-  const [courses, setCourses] = useState<Course[]>(COURSES_DATA);
+  const [courses, setCourses] = useState<Course[]>(CURRENT_COURSES);
 
   useEffect(() => {
     const unsubNotices = subscribeNoticesFromFirestore((data) => setBoardNotices(data));
@@ -61,7 +62,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({
     {
       id: 'courses',
       title: '전체 교육과정',
-      desc: '컴활 1/2급, 전산세무회계, 시니어, 파이썬 등',
+      desc: '컴활 2급, 전산세무회계, 시니어, 파이썬 등',
       icon: BookOpen,
       badge: '12개 과정',
       color: 'from-blue-600 to-indigo-600',
