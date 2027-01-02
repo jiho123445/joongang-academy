@@ -257,7 +257,7 @@ export const ACADEMY_INFO = {
   phone: '033-433-1926~7',
   phoneClean: '0334331926',
   fax: '033-433-1928',
-  email: 'jiho1234@hanmail.net',
+  email: 'jiho@jahrd.co.kr',
   businessHours: '평일 09:00 - 21:30 | 토요일 09:00 - 15:00 | 일요일/공휴일 휴무',
   domain: 'https://jahrd.co.kr/',
   enrollmentUrl: 'https://class-apply.vercel.app/',
