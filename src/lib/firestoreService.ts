@@ -20,7 +20,7 @@ import { db, auth, storage } from "./firebase";
 import { InquiryRecord, Notice, MaterialItem, Course } from "../types";
 import { ScheduleItem, PopupNoticeConfig, PopupSize, PopupPosition } from "../components/NoticePopupModal";
 import { PopularCourseAdminItem } from "../components/InquiryAdminModal";
-import { COURSES_DATA } from "../data/coursesData";
+import { CURRENT_COURSES } from "../data/approvedCourses2027";
 
 // Error Logger Helper
 function handleFirestoreError(error: unknown, actionName: string) {
@@ -751,7 +751,7 @@ export async function deletePopularCourseFromFirestore(id: string): Promise<void
 // =========================================================================
 
 // coursesData.ts에 있던 하드코딩 8개 과정을 그대로 초기 시드 데이터로 사용합니다.
-export const DEFAULT_COURSES: Course[] = COURSES_DATA;
+export const DEFAULT_COURSES: (Course & { order: number })[] = CURRENT_COURSES;
 
 export function subscribeCoursesFromFirestore(
   onUpdate: (courses: Course[]) => void
@@ -787,6 +787,8 @@ export function subscribeCoursesFromFirestore(
         subsidyRate: data.subsidyRate || "",
         tuition: typeof data.tuition === "string" ? data.tuition : (typeof data.tuition === "number" ? String(data.tuition) : ""),
         selfPayEstimate: data.selfPayEstimate || "카드 유형별 상이",
+        ...(data.selfPayByType ? { selfPayByType: data.selfPayByType } : {}),
+        ...(data.traineeType ? { traineeType: data.traineeType } : {}),
         certificationTags: Array.isArray(data.certificationTags) ? data.certificationTags : [],
         curriculum: Array.isArray(data.curriculum) ? data.curriculum : [],
         featured: Boolean(data.featured),
@@ -814,7 +816,7 @@ async function seedDefaultCourses() {
   const colRef = collection(db, "courses");
   for (let idx = 0; idx < DEFAULT_COURSES.length; idx++) {
     const c = DEFAULT_COURSES[idx];
-    const seedId = `seed-${idx + 1}`;
+    const seedId = c.id;
     await setDoc(doc(colRef, seedId), {
       title: c.title,
       category: c.category,
@@ -830,7 +832,9 @@ async function seedDefaultCourses() {
       certificationTags: c.certificationTags,
       curriculum: c.curriculum,
       featured: Boolean(c.featured),
-      order: idx,
+      ...(c.selfPayByType ? { selfPayByType: c.selfPayByType } : {}),
+      ...(c.traineeType ? { traineeType: c.traineeType } : {}),
+      order: c.order,
       updatedAt: serverTimestamp(),
     });
   }
@@ -859,7 +863,7 @@ export async function ensureCoursesSeeded(): Promise<void> {
 // 함수입니다. ensureCoursesSeeded()는 컬렉션이 "완전히 비어있을 때만" 8개를
 // 채워 넣는데, 이미 관리자가 직접 등록한 강좌가 하나라도 있으면(=empty가
 // 아니면) 그 뒤로는 절대 자동으로 채우지 않습니다. 이 함수는 그와 달리
-// 기본 강좌 8개(seed-1~seed-8) 각각을, 그 id의 문서가 아직 없을 때만
+// 기본 강좌(CURRENT_COURSES) 각각을, 그 id의 문서가 아직 없을 때만
 // 개별적으로 추가합니다 — 이미 있는 강좌(관리자가 직접 등록했거나, 이미
 // 시딩된 것)는 절대 덮어쓰거나 건드리지 않고, 빠진 것만 채워 넣습니다.
 export async function reseedMissingDefaultCourses(): Promise<number> {
@@ -867,7 +871,7 @@ export async function reseedMissingDefaultCourses(): Promise<number> {
   let addedCount = 0;
   for (let idx = 0; idx < DEFAULT_COURSES.length; idx++) {
     const c = DEFAULT_COURSES[idx];
-    const seedId = `seed-${idx + 1}`;
+    const seedId = c.id;
     const docRef = doc(colRef, seedId);
     const existing = await getDoc(docRef);
     if (existing.exists()) continue;
@@ -886,7 +890,9 @@ export async function reseedMissingDefaultCourses(): Promise<number> {
       certificationTags: c.certificationTags,
       curriculum: c.curriculum,
       featured: Boolean(c.featured),
-      order: idx,
+      ...(c.selfPayByType ? { selfPayByType: c.selfPayByType } : {}),
+      ...(c.traineeType ? { traineeType: c.traineeType } : {}),
+      order: c.order,
       updatedAt: serverTimestamp(),
     });
     addedCount += 1;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Course } from '../types';
+import { SelfPayTable, SELF_PAY_NOTE } from './SelfPayTable';
 import { X, CheckCircle2, Clock, Users, Calendar, Award, CreditCard, Phone } from 'lucide-react';
 import { ACADEMY_INFO } from '../data/coursesData';
 import { useModalA11y } from '../lib/useModalA11y';
@@ -104,6 +105,13 @@ export const CourseDetailModal: React.FC<CourseDetailModalProps> = ({
               </div>
             </div>
           </div>
+
+          {course.selfPayByType && (
+            <div>
+              <SelfPayTable tuition={course.tuition} selfPay={course.selfPayByType} />
+              <p className="mt-2 text-xs text-slate-600">{SELF_PAY_NOTE}</p>
+            </div>
+          )}
 
           {/* Detailed Curriculum */}
           <div>

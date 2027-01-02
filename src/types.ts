@@ -1,3 +1,10 @@
+export interface SelfPayByType {
+  general: number; // 일반 (훈련비의 55%)
+  type1: number; // 국민취업지원제도 1유형
+  type2Special: number; // 국민취업지원제도 2유형 특정계층
+  type2Youth: number; // 국민취업지원제도 2유형 청년·중장년 (훈련비의 50%)
+}
+
 export interface Course {
   id: string;
   title: string;
@@ -11,6 +18,8 @@ export interface Course {
   subsidyRate: string; // 지원율 (예: 최대 100% 지원)
   tuition: string; // 일반 수강료 (원, 참고용) — 숫자뿐 아니라 "협의" "국비 100% 지원시 무료" 같은 문구도 입력 가능
   selfPayEstimate: string; // 예상 자부담금 (예: 0원 ~ 50,000원)
+  selfPayByType?: SelfPayByType; // 카드 유형별 예상 자부담금 (있으면 유형별 표로 표시)
+  traineeType?: '실업자' | '근로자'; // 국비 승인 대상 구분
   certificationTags: string[]; // 관련 자격증
   curriculum: string[]; // 주차별/단계별 교육내용
   featured?: boolean;

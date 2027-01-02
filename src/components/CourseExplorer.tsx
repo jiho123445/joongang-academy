@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Course } from '../types';
-import { COURSES_DATA } from '../data/coursesData';
-import { subscribeCoursesFromFirestore } from '../lib/firestoreService';
+import { subscribeCoursesFromFirestore, DEFAULT_COURSES } from '../lib/firestoreService';
+import { SelfPayTable, SELF_PAY_NOTE } from './SelfPayTable';
 import { Search, Award, Clock, Users, Calendar, CheckCircle2, ChevronRight, Info, Sparkles, Filter } from 'lucide-react';
 
 interface CourseExplorerProps {
@@ -24,7 +24,7 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
   onInitialCourseResolved,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [courses, setCourses] = useState<Course[]>(COURSES_DATA);
+  const [courses, setCourses] = useState<Course[]>(DEFAULT_COURSES);
 
   useEffect(() => {
     const unsubscribe = subscribeCoursesFromFirestore((data) => {
@@ -147,6 +147,15 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
                         {course.subsidyRate}
                       </span>
                     )}
+                    {course.traineeType && (
+                      <span className={`px-3 py-1 rounded-full font-extrabold text-[11px] border ${
+                        course.traineeType === '실업자'
+                          ? 'bg-amber-100/90 text-amber-800 border-amber-200'
+                          : 'bg-violet-100/90 text-violet-800 border-violet-200'
+                      }`}>
+                        {course.traineeType} 과정
+                      </span>
+                    )}
                     {course.featured && (
                       <span className="px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-800 font-bold text-[10px] border border-amber-200">
                         추천강좌
@@ -155,7 +164,7 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
                     {course.title}
                   </h3>
 
@@ -193,12 +202,18 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
                   </div>
 
                   {/* Self-Pay Cost Highlight */}
+                  {course.selfPayByType ? (
+                    <div className="mt-4">
+                      <SelfPayTable tuition={course.tuition} selfPay={course.selfPayByType} />
+                    </div>
+                  ) : (
                   <div className="mt-4 p-3 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/80 flex items-center justify-between shadow-sm">
                     <span className="text-xs text-slate-500 font-medium">예상 자부담금</span>
                     <span className="text-xs sm:text-sm font-extrabold text-blue-700">
                       {course.selfPayEstimate}
                     </span>
                   </div>
+                  )}
                 </div>
 
                 {/* Card Actions Footer */}
@@ -219,6 +234,10 @@ export const CourseExplorer: React.FC<CourseExplorerProps> = ({
               </div>
             ))}
           </div>
+        )}
+
+        {filteredCourses.some((c) => c.selfPayByType) && (
+          <p className="mt-6 text-xs sm:text-sm text-slate-600 text-center">{SELF_PAY_NOTE}</p>
         )}
 
       </div>
